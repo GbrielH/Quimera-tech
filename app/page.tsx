@@ -20,40 +20,46 @@ const whatsappUrl =
 
 const services = [
   {
+    id: "sistemas",
     number: "01",
-    title: "Sites profissionais",
-    text: "Sites institucionais modernos, rápidos e pensados para transformar visitas em oportunidades.",
-    tags: ["Responsivo", "SEO", "Alta performance"],
-  },
-  {
-    number: "02",
-    title: "Landing pages",
-    text: "Páginas focadas em campanhas, lançamentos e captação de clientes com uma comunicação objetiva.",
-    tags: ["Conversão", "Campanhas", "Leads"],
-  },
-  {
-    number: "03",
-    title: "Lojas e catálogos online",
-    text: "Catálogos com busca, simulador de orçamento e pedido direto no WhatsApp, fáceis de usar em qualquer tela.",
-    tags: ["Catálogo", "Orçamento", "WhatsApp"],
-  },
-  {
-    number: "04",
     title: "Sistemas sob medida",
-    text: "Ferramentas digitais para organizar processos, centralizar informações e ganhar produtividade.",
-    tags: ["Dashboards", "Automação", "Gestão"],
+    text: "Painéis, cadastros, estoque, custos e relatórios do jeito que a sua operação funciona, para aposentar a planilha.",
+    tags: ["Painéis", "Permissões", "Relatórios"],
   },
   {
-    number: "05",
+    id: "apps",
+    number: "02",
     title: "Aplicativos",
-    text: "Apps Android ligados ao seu sistema web: a mesma conta e os mesmos dados no celular, com atualização automática.",
-    tags: ["Android", "Web + app", "Atualização automática"],
+    text: "Apps Android e iOS ligados ao seu sistema: a mesma conta e os mesmos dados no celular, com atualização automática.",
+    tags: ["Android", "iOS", "Web + app"],
   },
   {
+    id: "sites",
+    number: "03",
+    title: "Sites profissionais",
+    text: "Rápidos, bonitos no celular e pensados para transformar visita em contato.",
+    tags: ["Responsivo", "SEO"],
+  },
+  {
+    id: "lojas",
+    number: "04",
+    title: "Catálogos e lojas",
+    text: "Catálogo com busca, orçamento na hora e pedido direto no WhatsApp.",
+    tags: ["Catálogo", "WhatsApp"],
+  },
+  {
+    id: "landing",
+    number: "05",
+    title: "Landing pages",
+    text: "Uma página, um objetivo: campanhas e lançamentos que captam clientes.",
+    tags: ["Campanhas", "Leads"],
+  },
+  {
+    id: "suporte",
     number: "06",
     title: "Suporte e evolução",
-    text: "Manutenção, melhorias e acompanhamento para seu projeto continuar seguro e atualizado.",
-    tags: ["Suporte", "Melhorias", "Segurança"],
+    text: "Depois do lançamento, o projeto continua: melhorias, novas funções, hospedagem e domínio cuidados por quem construiu.",
+    tags: ["Melhorias", "Hospedagem", "Segurança"],
   },
 ];
 
@@ -76,13 +82,14 @@ const projects = [
       "Ajudante para Windows que busca as notas na SEFAZ",
     ],
     stack: ["Java + Spring Boot", "React", "PostgreSQL", "IA"],
-    platforms: ["Web", "Android", "Windows"],
+    platforms: ["Web", "Android", "iOS", "Windows"],
     app: {
       icon: insumaIcon,
       mascot: insumaMascot,
       background: "linear-gradient(170deg, #143351 0%, #0c2339 70%)",
       color: "#ffab16",
-      caption: "Painel, estoque, produção e custos no celular",
+      label: "Android e iOS",
+      caption: "Painel, estoque, produção e custos no celular, no Android e no iPhone",
     },
   },
   {
@@ -109,6 +116,7 @@ const projects = [
       mascot: finflowMascot,
       background: "linear-gradient(170deg, #286771 0%, #0a2b32 70%)",
       color: "#6fcb84",
+      label: "App Android",
       caption: "Contas, objetivos e cartões com proteção por biometria",
     },
   },
@@ -136,6 +144,7 @@ const projects = [
       mascot: nexoraMascot,
       background: "radial-gradient(circle at 50% 30%, #1b2a3e 0%, #0b1018 70%)",
       color: "#39c8f5",
+      label: "App Android",
       caption: "Tarefas, hábitos e tempo focado na palma da mão",
     },
   },
@@ -190,11 +199,255 @@ const faqs = [
   },
 ];
 
+const heroItems = [
+  { id: "insuma", title: "Insuma", kind: "Sistema + app" },
+  { id: "finflow", title: "FinFlow", kind: "Finanças · site + app" },
+  { id: "nexora", title: "Nexora", kind: "Produtividade · site + app" },
+  { id: "obsidian", title: "Obsidian", kind: "Site + catálogo" },
+];
+
+function HeroShowcase() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(
+      () => setActive((current) => (current + 1) % projects.length),
+      4200,
+    );
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const project = projects[active];
+
+  return (
+    <div
+      className="hero-showcase"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+    >
+      <div className="hero-glow" style={{ background: project.accent }} />
+      <a
+        className="hero-browser"
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Abrir ${project.title} em uma nova aba`}
+      >
+        <div className="showcase-bar" aria-hidden="true">
+          <span style={{ background: project.accent }} />
+          <span />
+          <span />
+          <em>{project.url}</em>
+        </div>
+        <div className="hero-screens">
+          {projects.map((item, index) => (
+            <img
+              key={item.id}
+              src={item.image}
+              alt={index === active ? `Tela do ${item.title}` : ""}
+              className={index === active ? "is-active" : ""}
+              width={1440}
+              height={900}
+              decoding="async"
+            />
+          ))}
+        </div>
+      </a>
+
+      <div className={project.app ? "hero-phone" : "hero-phone is-hidden"} aria-hidden="true">
+        {projects.map((item, index) =>
+          item.app ? (
+            <div
+              key={item.id}
+              className={index === active ? "hero-phone-screen is-active" : "hero-phone-screen"}
+              style={{ background: item.app.background }}
+            >
+              <span className="phone-notch" />
+              <img className="phone-icon" src={item.app.icon} alt="" width={192} height={192} />
+              <strong>{item.title.replace(" 2.0", "")}</strong>
+              <small style={{ color: item.app.color }}>{item.app.label}</small>
+              <img className="phone-mascot" src={item.app.mascot} alt="" />
+            </div>
+          ) : null,
+        )}
+      </div>
+
+      <div className="hero-tag">
+        <span className="hero-tag-dot" style={{ background: project.accent }} />
+        <div>
+          <strong>{project.title}</strong>
+          <small>{heroItems[active].kind}</small>
+        </div>
+      </div>
+
+      <div className="hero-tabs" role="tablist" aria-label="Projetos em destaque">
+        {heroItems.map((item, index) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={index === active}
+            className={index === active ? "is-active" : ""}
+            onClick={() => setActive(index)}
+          >
+            {item.title}
+            <i />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ServiceVisual({ id }: { id: string }) {
+  switch (id) {
+    case "sistemas":
+      return (
+        <div className="v-dash">
+          <div className="v-dash-side">
+            <img src={emblem} alt="" />
+            <i className="on" />
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="v-dash-main">
+            <div className="v-dash-kpis">
+              <span><b /> <i /></span>
+              <span><b /> <i /></span>
+              <span><b /> <i /></span>
+            </div>
+            <div className="v-dash-chart">
+              {[38, 52, 45, 66, 58, 74, 62, 88, 80, 96].map((h, i) => (
+                <i key={i} style={{ "--h": `${h}%`, "--i": i } as React.CSSProperties} />
+              ))}
+            </div>
+            <div className="v-dash-rows">
+              <span /><span /><span />
+            </div>
+          </div>
+        </div>
+      );
+    case "apps":
+      return (
+        <div className="v-phone">
+          <span className="v-phone-notch" />
+          <div className="v-phone-icons">
+            <img src={insumaIcon} alt="" />
+            <img src={finflowIcon} alt="" />
+            <img src={nexoraIcon} alt="" />
+            <i /><i /><i /><i /><i />
+          </div>
+          <div className="v-phone-toast">
+            <img src={emblem} alt="" />
+            <span>
+              <b>Atualização instalada</b>
+              Nova versão já disponível
+            </span>
+          </div>
+        </div>
+      );
+    case "sites":
+      return (
+        <div className="v-site">
+          <div className="v-site-bar"><i /><i /><i /></div>
+          <div className="v-site-hero">
+            <b /><b className="short" />
+            <span className="v-site-btn" />
+          </div>
+          <div className="v-site-cards"><i /><i /><i /></div>
+          <svg className="v-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6Z" /></svg>
+        </div>
+      );
+    case "lojas":
+      return (
+        <div className="v-shop">
+          <div className="v-shop-grid">
+            {Array.from({ length: 6 }, (_, i) => (
+              <i key={i} style={{ "--i": i } as React.CSSProperties} />
+            ))}
+          </div>
+          <div className="v-shop-bubble">
+            <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.2Z" /></svg>
+            Pedido enviado
+          </div>
+        </div>
+      );
+    case "landing":
+      return (
+        <svg className="v-line" viewBox="0 0 300 130" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="v-line-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor="#e30613" stopOpacity=".35" />
+              <stop offset="1" stopColor="#e30613" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path className="v-line-area" d="M0 118 L40 104 L80 108 L120 84 L160 88 L200 58 L240 50 L300 14 L300 130 L0 130Z" fill="url(#v-line-fill)" />
+          <path className="v-line-path" pathLength={1} d="M0 118 L40 104 L80 108 L120 84 L160 88 L200 58 L240 50 L300 14" />
+          <circle className="v-line-dot" cx="300" cy="14" r="5" />
+        </svg>
+      );
+    default:
+      return (
+        <div className="v-versions">
+          {["v1.0", "v1.1", "v1.2", "v2.0"].map((version, i) => (
+            <span key={version} style={{ "--i": i } as React.CSSProperties}>
+              <i>✓</i>
+              {version}
+            </span>
+          ))}
+        </div>
+      );
+  }
+}
+
+function BenefitIcon({ name }: { name: string }) {
+  const paths: Record<string, React.ReactNode> = {
+    palette: (
+      <>
+        <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1-1.7-1-2.8 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.5 17 3 12 3Z" />
+        <circle cx="7.5" cy="11" r="1.2" />
+        <circle cx="10.5" cy="7.2" r="1.2" />
+        <circle cx="15.5" cy="7.8" r="1.2" />
+      </>
+    ),
+    bolt: <path d="M13 2 4 14h7l-1 8 9-12h-7Z" />,
+    layers: (
+      <>
+        <path d="m12 3 9 5-9 5-9-5Z" />
+        <path d="m3 13 9 5 9-5" />
+      </>
+    ),
+    chat: (
+      <>
+        <path d="M4 5h16v11H9l-5 4Z" />
+        <path d="M8 9.5h8M8 12.5h5" />
+      </>
+    ),
+  };
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        {paths[name]}
+      </g>
+    </svg>
+  );
+}
+
 function PlatformIcon({ name }: { name: string }) {
   if (name === "Android") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M7 10.5v6a1.5 1.5 0 0 0 1.5 1.5H9v2.5a1 1 0 0 0 2 0V18h2v2.5a1 1 0 0 0 2 0V18h.5a1.5 1.5 0 0 0 1.5-1.5v-6Zm-2.5 0a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm15 0a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1ZM15.6 4.6l1-1.6a.4.4 0 0 0-.7-.4l-1 1.6A6.4 6.4 0 0 0 12 3.6c-1 0-2 .2-2.9.6l-1-1.6a.4.4 0 1 0-.7.4l1 1.6A5 5 0 0 0 7 9.5h10a5 5 0 0 0-1.4-4.9ZM10 7.6a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4Zm4 0a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4Z" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (name === "iOS") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.1-.1 1.6-.8 3-.8s1.8.8 3 .7c1.2 0 2-1.1 2.8-2.2a9.6 9.6 0 0 0 1.2-2.6 3.9 3.9 0 0 1-2.4-3.6ZM14.2 5.8a4 4 0 0 0 .9-2.9 4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.8 3.4 3.4 0 0 0 2.8-1.3Z" fill="currentColor" />
       </svg>
     );
   }
@@ -296,7 +549,7 @@ export default function Home() {
     if (!window.matchMedia("(hover: hover)").matches) return;
     const onMove = (event: PointerEvent) => {
       const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(
-        ".service-card, .process-grid article, .benefits-list article",
+        ".bento-card, .process-grid li, .benefits-list article",
       );
       if (!card) return;
       const rect = card.getBoundingClientRect();
@@ -386,87 +639,22 @@ export default function Home() {
           </div>
           <div className="hero-proof" aria-label="Diferenciais">
             <div>
-              <strong>100%</strong>
-              <span>Responsivo</span>
+              <strong>Web + app</strong>
+              <span>a mesma conta nos dois</span>
             </div>
             <div>
-              <strong>SEO</strong>
-              <span>Estrutura otimizada</span>
+              <strong>Sob medida</strong>
+              <span>feito do zero para você</span>
             </div>
             <div>
               <strong>Direto</strong>
-              <span>Com o desenvolvedor</span>
+              <span>com quem desenvolve</span>
             </div>
           </div>
         </div>
 
         <div className="hero-visual" data-reveal>
-          <div className="red-glow" />
-          <div className="code-lines" aria-hidden="true">
-            <span>01</span>
-            <span>DESIGN</span>
-            <span>CODE</span>
-            <span>RESULT</span>
-          </div>
-          <div className="browser-card">
-            <div className="browser-top">
-              <div className="browser-dots">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="browser-address">quimeratech.dev</div>
-              <span className="browser-lock">◆</span>
-            </div>
-            <div className="browser-body">
-              <div className="mock-sidebar">
-                <img src={emblem} alt="" />
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="mock-content">
-                <span className="mock-label">VISÃO GERAL</span>
-                <h3>Soluções que geram movimento.</h3>
-                <div className="metric-row">
-                  <div>
-                    <span>Performance</span>
-                    <strong>98</strong>
-                    <small>+12%</small>
-                  </div>
-                  <div>
-                    <span>Conversão</span>
-                    <strong>4.8x</strong>
-                    <small>em foco</small>
-                  </div>
-                </div>
-                <div className="chart-card">
-                  <span>EVOLUÇÃO DIGITAL</span>
-                  <div className="chart-bars">
-                    {[34, 48, 42, 68, 58, 82, 94].map((height, index) => (
-                      <i key={index} style={{ height: `${height}%` }} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="phone-card" aria-hidden="true">
-            <div className="phone-speaker" />
-            <img src={emblem} alt="" />
-            <span>QUIMERA TECH</span>
-            <strong>Seu negócio, mais digital.</strong>
-            <i />
-            <i />
-          </div>
-          <div className="floating-tag">
-            <span className="tag-icon">&lt;/&gt;</span>
-            <div>
-              <strong>Projeto exclusivo</strong>
-              <small>Do código ao resultado</small>
-            </div>
-          </div>
+          <HeroShowcase />
         </div>
       </section>
 
@@ -498,38 +686,36 @@ export default function Home() {
         <div className="section-heading" data-reveal>
           <div>
             <span className="section-kicker">O QUE FAZEMOS</span>
-            <h2>Soluções digitais para objetivos reais.</h2>
+            <h2>
+              Do site ao app, <span className="text-accent">no jeito</span> do
+              seu negócio.
+            </h2>
           </div>
           <p>
-            Estratégia, design e tecnologia trabalhando juntos para criar uma
-            presença digital que transmite confiança e ajuda sua empresa a
-            crescer.
+            Cada projeto nasce do zero, com design próprio e código pensado
+            para crescer junto com a sua empresa.
           </p>
         </div>
 
-        <div className="services-grid">
+        <div className="bento">
           {services.map((service) => (
-            <article className="service-card" key={service.number} data-reveal>
-              <div className="service-number">{service.number}</div>
-              <div className="service-symbol" aria-hidden="true">
-                {service.number === "01"
-                  ? "▰"
-                  : service.number === "02"
-                    ? "↗"
-                    : service.number === "03"
-                      ? "◇"
-                      : service.number === "04"
-                        ? "{ }"
-                        : service.number === "05"
-                          ? "◫"
-                          : "∞"}
+            <article
+              className={`bento-card bento-${service.id}`}
+              key={service.id}
+              data-reveal
+            >
+              <div className="bento-visual" aria-hidden="true">
+                <ServiceVisual id={service.id} />
               </div>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <div className="tag-list">
-                {service.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
+              <div className="bento-body">
+                <span className="bento-number">{service.number}</span>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <div className="tag-list">
+                  {service.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
             </article>
           ))}
@@ -554,32 +740,32 @@ export default function Home() {
           <div className="benefits-list">
             {[
               [
-                "01",
+                "palette",
                 "Design que valoriza sua marca",
-                "Cada detalhe é pensado para transmitir profissionalismo e diferenciar sua empresa.",
+                "Identidade própria em cada detalhe, para a sua empresa não parecer mais uma.",
               ],
               [
-                "02",
-                "Experiência rápida e responsiva",
-                "Navegação fluida no celular, tablet e computador, sem informações saindo da tela.",
+                "bolt",
+                "Rápido em qualquer tela",
+                "Navegação fluida no celular, no tablet e no computador, sem nada saindo da tela.",
               ],
               [
-                "03",
-                "Estrutura pronta para crescer",
-                "Código organizado, boas práticas e espaço para novas funções quando o negócio evoluir.",
+                "layers",
+                "Pronto para crescer",
+                "Código organizado e espaço para novas funções quando o negócio evoluir.",
               ],
               [
-                "04",
-                "Atendimento próximo",
-                "Você acompanha as etapas e fala diretamente com quem está desenvolvendo seu projeto.",
+                "chat",
+                "Direto com quem faz",
+                "Você fala com quem desenvolve e acompanha cada etapa, sem intermediários.",
               ],
-            ].map(([number, title, text]) => (
-              <article key={number} data-reveal>
-                <span>{number}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
+            ].map(([icon, title, text]) => (
+              <article key={title} data-reveal>
+                <span className="benefit-icon">
+                  <BenefitIcon name={icon} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </article>
             ))}
           </div>
@@ -590,7 +776,9 @@ export default function Home() {
         <div className="section-heading projects-heading" data-reveal>
           <div>
             <span className="section-kicker">PROJETOS</span>
-            <h2>Sistemas, apps e sites que já estão rodando.</h2>
+            <h2>
+              Sistemas, apps e sites <span className="text-accent">rodando de verdade.</span>
+            </h2>
           </div>
           <p>
             Do sistema de gestão ao app no celular: produtos reais, em uso,
@@ -600,20 +788,20 @@ export default function Home() {
 
         <dl className="portfolio-stats" data-reveal>
           <div>
-            <dt>4</dt>
-            <dd>projetos publicados</dd>
+            <dt>Web · Android · iOS</dt>
+            <dd>o mesmo produto no navegador e no celular</dd>
           </div>
           <div>
-            <dt>3</dt>
-            <dd>aplicativos Android</dd>
+            <dt>Sempre atual</dt>
+            <dd>os apps se atualizam sozinhos ao abrir</dd>
           </div>
           <div>
-            <dt>Web + app</dt>
-            <dd>mesma conta e mesmos dados nos dois</dd>
+            <dt>IA integrada</dt>
+            <dd>assistentes que respondem sobre os seus dados</dd>
           </div>
           <div>
             <dt>1.200+</dt>
-            <dd>modelos no catálogo do Obsidian</dd>
+            <dd>modelos em um único catálogo online</dd>
           </div>
         </dl>
 
@@ -667,7 +855,7 @@ export default function Home() {
                       loading="lazy"
                     />
                     <strong>{project.title.replace(" 2.0", "")}</strong>
-                    <small style={{ color: project.app.color }}>App Android</small>
+                    <small style={{ color: project.app.color }}>{project.app.label}</small>
                     <img
                       className="phone-mascot"
                       src={project.app.mascot}
@@ -763,7 +951,7 @@ export default function Home() {
           <div className="section-heading" data-reveal>
             <div>
               <span className="section-kicker">PROCESSO</span>
-              <h2>Do primeiro contato ao site no ar.</h2>
+              <h2>Do primeiro contato ao projeto no ar.</h2>
             </div>
             <p>
               Um processo simples, transparente e organizado para você saber o
@@ -771,37 +959,36 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="process-grid">
+          <ol className="process-grid" data-reveal>
             {[
               [
                 "01",
                 "Conversa e diagnóstico",
-                "Entendemos seu negócio, seu público e o resultado que você deseja alcançar.",
+                "Entendemos seu negócio, seu público e o resultado que você quer alcançar.",
               ],
               [
                 "02",
-                "Estratégia e proposta",
-                "Definimos a melhor estrutura, o prazo e o investimento de forma clara.",
+                "Proposta clara",
+                "Estrutura, prazo e investimento definidos antes de começar.",
               ],
               [
                 "03",
                 "Design e desenvolvimento",
-                "Sua identidade ganha forma em um projeto moderno, funcional e responsivo.",
+                "Você acompanha e testa versões navegáveis durante o processo.",
               ],
               [
                 "04",
-                "Revisão e lançamento",
-                "Ajustamos os detalhes, publicamos o projeto e orientamos os próximos passos.",
+                "Lançamento e evolução",
+                "Publicamos, orientamos o uso e seguimos juntos nas melhorias.",
               ],
-            ].map(([number, title, text]) => (
-              <article key={number} data-reveal>
+            ].map(([number, title, text], index) => (
+              <li key={number} style={{ "--step": index } as React.CSSProperties}>
                 <span className="process-number">{number}</span>
-                <div className="process-line" />
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -890,7 +1077,7 @@ export default function Home() {
           <div>
             <strong>Serviços</strong>
             <a href="#servicos">Sites profissionais</a>
-            <a href="#servicos">Lojas virtuais</a>
+            <a href="#servicos">Aplicativos</a>
             <a href="#servicos">Sistemas sob medida</a>
           </div>
         </div>
