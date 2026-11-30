@@ -8,6 +8,7 @@ import finflowCover from "./assets/projetos/finflow.webp";
 import insumaCover from "./assets/projetos/insuma.webp";
 import nexoraCover from "./assets/projetos/nexora.webp";
 import obsidianCover from "./assets/projetos/obsidian.webp";
+import agroCover from "./assets/projetos/agro.webp";
 import finflowIcon from "./assets/apps/finflow-icon.webp";
 import finflowMascot from "./assets/apps/finflow-mascote.webp";
 import insumaIcon from "./assets/apps/insuma-icon.webp";
@@ -169,6 +170,27 @@ const projects = [
     platforms: ["Web"],
     app: null,
   },
+  {
+    id: "agro",
+    type: "Site + coleções",
+    title: "Agro & Pesca Brasil",
+    href: "https://agroepescabrasil.com/",
+    url: "agroepescabrasil.com",
+    image: agroCover,
+    accent: "#f2b705",
+    status: "No ar",
+    description:
+      "Site da marca de camisetas agro e pesca personalizadas, com coleções, história da marca e atendimento direto.",
+    highlights: [
+      "Coleções de camisetas agro e pesca personalizadas",
+      "Diferenciais do produto em destaque, como proteção UV 50+",
+      "Atendimento direto pelo WhatsApp e pelo Instagram",
+      "Domínio próprio e visual com a identidade da marca",
+    ],
+    stack: ["Site institucional", "Coleções", "Domínio próprio"],
+    platforms: ["Web"],
+    app: null,
+  },
 ];
 
 const faqs = [
@@ -197,13 +219,6 @@ const faqs = [
     answer:
       "Sim. Você pode contratar melhorias pontuais ou um acompanhamento contínuo para manter o projeto atualizado.",
   },
-];
-
-const heroItems = [
-  { id: "insuma", title: "Insuma", kind: "Sistema + app" },
-  { id: "finflow", title: "FinFlow", kind: "Finanças · site + app" },
-  { id: "nexora", title: "Nexora", kind: "Produtividade · site + app" },
-  { id: "obsidian", title: "Obsidian", kind: "Site + catálogo" },
 ];
 
 function HeroShowcase() {
@@ -278,12 +293,12 @@ function HeroShowcase() {
         <span className="hero-tag-dot" style={{ background: project.accent }} />
         <div>
           <strong>{project.title}</strong>
-          <small>{heroItems[active].kind}</small>
+          <small>{project.type}</small>
         </div>
       </div>
 
       <div className="hero-tabs" role="tablist" aria-label="Projetos em destaque">
-        {heroItems.map((item, index) => (
+        {projects.map((item, index) => (
           <button
             key={item.id}
             type="button"
@@ -292,7 +307,7 @@ function HeroShowcase() {
             className={index === active ? "is-active" : ""}
             onClick={() => setActive(index)}
           >
-            {item.title}
+            {item.title.replace(" 2.0", "").replace(" Brasil", "")}
             <i />
           </button>
         ))}

@@ -36,7 +36,8 @@ O site pronto será criado na pasta `dist-pages`.
 ## Projetos do portfólio
 
 Os projetos ficam na lista `projects` em `app/page.tsx` (Insuma, FinFlow 2.0,
-Nexora e Obsidian). Os que têm aplicativo mostram um celular com o ícone e o
+Nexora, Obsidian e Agro & Pesca Brasil). A vitrine do topo e as abas usam a
+mesma lista. Os que têm aplicativo mostram um celular com o ícone e o
 mascote reais (em `app/assets/apps/`). As capas ficam em `app/assets/projetos/` (WebP, 1440×900)
 e são empacotadas no build com nome único, então nunca ficam presas em cache.
 Para trocar uma capa, substitua o arquivo mantendo o mesmo nome.
