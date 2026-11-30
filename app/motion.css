@@ -2051,3 +2051,184 @@ ol.process-grid::before,
 ol.process-grid::after {
   right: calc((100% - 54px) / 4 - 28px);
 }
+
+/* ==========================================================================
+   Hover vivo nos cards de serviço
+   ========================================================================== */
+
+/* sistemas: dados sobem e descem */
+.bento-card:hover .v-dash-chart i {
+  animation: qt-bars 1.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+
+@keyframes qt-bars {
+  0% { transform: scaleY(0.4); }
+  50% { transform: scaleY(0.85); }
+  100% { transform: scaleY(1.08); }
+}
+
+.v-dash-kpis b {
+  transform-origin: left;
+}
+
+.bento-card:hover .v-dash-kpis b {
+  animation: qt-kpi 1.8s ease-in-out infinite alternate;
+}
+
+.bento-card:hover .v-dash-kpis span:nth-child(2) b { animation-delay: -0.6s; }
+.bento-card:hover .v-dash-kpis span:nth-child(3) b { animation-delay: -1.2s; }
+
+@keyframes qt-kpi {
+  from { transform: scaleX(0.55); }
+  to { transform: scaleX(1.15); }
+}
+
+.bento-card:hover .v-dash-side i.on {
+  animation: qt-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes qt-blink {
+  50% { opacity: 0.35; }
+}
+
+/* aplicativos: notificação chega de novo e ícones pulam */
+.bento-card:hover .v-phone-toast {
+  animation: qt-toast 2.6s var(--ease-out) infinite;
+}
+
+@keyframes qt-toast {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.94); }
+  14% { opacity: 1; transform: none; }
+  78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.94); }
+}
+
+.bento-card:hover .v-phone-icons > * {
+  animation: qt-hop 2.6s var(--ease-out) infinite;
+}
+
+.v-phone-icons > :nth-child(2) { animation-delay: 0.08s !important; }
+.v-phone-icons > :nth-child(3) { animation-delay: 0.16s !important; }
+.v-phone-icons > :nth-child(4) { animation-delay: 0.24s !important; }
+.v-phone-icons > :nth-child(5) { animation-delay: 0.32s !important; }
+.v-phone-icons > :nth-child(6) { animation-delay: 0.4s !important; }
+.v-phone-icons > :nth-child(7) { animation-delay: 0.48s !important; }
+.v-phone-icons > :nth-child(8) { animation-delay: 0.56s !important; }
+
+@keyframes qt-hop {
+  0%, 30%, 100% { transform: none; }
+  15% { transform: translateY(-7px) scale(1.08); }
+}
+
+/* catálogo: destaque percorre os produtos */
+.bento-card:hover .v-shop-grid i {
+  animation: qt-tile 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+}
+
+.bento-card:hover .v-shop-grid i:nth-child(2) {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent),
+    #1a1e24;
+}
+
+@keyframes qt-tile {
+  0%, 22%, 100% {
+    transform: none;
+    box-shadow: none;
+    filter: none;
+  }
+  8%, 14% {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: inset 0 0 0 100px rgba(227, 6, 19, 0.85), 0 10px 24px rgba(227, 6, 19, 0.35);
+  }
+}
+
+.bento-card:hover .v-shop-bubble {
+  animation: qt-pop 3s var(--ease-out) infinite;
+}
+
+@keyframes qt-pop {
+  0%, 55% { transform: none; }
+  62% { transform: translateY(-6px) scale(1.06); }
+  70%, 100% { transform: none; }
+}
+
+/* landing: o gráfico se redesenha subindo */
+.bento-card:hover .v-line-path {
+  animation: qt-redraw 1.6s var(--ease-out);
+}
+
+@keyframes qt-redraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.bento-card:hover .v-line-area {
+  animation: qt-area 1.6s var(--ease-out);
+}
+
+@keyframes qt-area {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+.v-line-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bento-card:hover .v-line-dot {
+  animation: qt-dot 1.2s ease-out 1.2s infinite;
+}
+
+@keyframes qt-dot {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.7); }
+  100% { transform: scale(1); }
+}
+
+/* suporte: versões se acendem em sequência */
+.bento-card:hover .v-versions span {
+  animation: qt-version 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.35s);
+}
+
+@keyframes qt-version {
+  0%, 40%, 100% {
+    border-color: var(--line-strong);
+    box-shadow: none;
+    transform: none;
+  }
+  12%, 24% {
+    border-color: var(--red);
+    box-shadow: 0 0 22px rgba(227, 6, 19, 0.45);
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card:hover * {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+
+  .hero-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-tabs button {
+    flex: none;
+    padding: 9px 14px 11px;
+    white-space: nowrap;
+  }
+}
