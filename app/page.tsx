@@ -3,6 +3,11 @@
 /* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useMemo, useState } from "react";
+import emblem from "./assets/quimera-emblem.png";
+import finflowCover from "./assets/projetos/finflow.webp";
+import insumaCover from "./assets/projetos/insuma.webp";
+import nexoraCover from "./assets/projetos/nexora.webp";
+import obsidianCover from "./assets/projetos/obsidian.webp";
 
 const whatsappUrl =
   "https://wa.me/5511949347449?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Quimera%20Tech%20e%20quero%20conversar%20sobre%20um%20projeto.";
@@ -53,7 +58,7 @@ const projects = [
     title: "Insuma",
     href: "https://www.insumaapp.com.br/",
     url: "insumaapp.com.br",
-    image: "./projetos/insuma.webp",
+    image: insumaCover,
     accent: "#f5a623",
     status: "No ar",
     description:
@@ -72,7 +77,7 @@ const projects = [
     title: "FinFlow 2.0",
     href: "https://finflow-mauve-chi.vercel.app/",
     url: "finflow-mauve-chi.vercel.app",
-    image: "./projetos/finflow.webp",
+    image: finflowCover,
     accent: "#34d399",
     status: "No ar",
     description:
@@ -91,7 +96,7 @@ const projects = [
     title: "Nexora",
     href: "https://nexora-app-br.vercel.app/",
     url: "nexora-app-br.vercel.app",
-    image: "./projetos/nexora.webp",
+    image: nexoraCover,
     accent: "#39c8f5",
     status: "Em evolução",
     description:
@@ -110,7 +115,7 @@ const projects = [
     title: "Obsidian",
     href: "https://gbrielh.github.io/Obsidian/",
     url: "gbrielh.github.io/Obsidian",
-    image: "./projetos/obsidian.webp",
+    image: obsidianCover,
     accent: "#e5e7eb",
     status: "No ar",
     description:
@@ -261,7 +266,7 @@ export default function Home() {
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Quimera Tech - início">
           <span className="brand-mark">
-            <img src="./quimera-logo.png" alt="" />
+            <img src={emblem} alt="" />
           </span>
           <span>
             QUIMERA
@@ -358,7 +363,7 @@ export default function Home() {
             </div>
             <div className="browser-body">
               <div className="mock-sidebar">
-                <img src="./quimera-logo.png" alt="" />
+                <img src={emblem} alt="" />
                 <i />
                 <i />
                 <i />
@@ -392,7 +397,7 @@ export default function Home() {
           </div>
           <div className="phone-card" aria-hidden="true">
             <div className="phone-speaker" />
-            <img src="./quimera-logo.png" alt="" />
+            <img src={emblem} alt="" />
             <span>QUIMERA TECH</span>
             <strong>Seu negócio, mais digital.</strong>
             <i />
@@ -723,7 +728,7 @@ export default function Home() {
           <div className="footer-brand">
             <a className="brand" href="#inicio" aria-label="Quimera Tech - início">
               <span className="brand-mark">
-                <img src="./quimera-logo.png" alt="" />
+                <img src={emblem} alt="" />
               </span>
               <span>
                 QUIMERA
