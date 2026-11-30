@@ -49,33 +49,40 @@
       })();
     </script>
     <style>
+      /* Abertura "cofre": a logo se monta, um laser corta a tela ao meio e as
+         duas metades viajam até as bordas, revelando o site no vão. */
       .intro { display: none; }
       .intro-on .intro {
-        position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
-        cursor: pointer; color: #f7f8fa; font-family: "Space Grotesk", "Inter", Arial, sans-serif;
+        position: fixed; inset: 0; z-index: 1000; display: block; cursor: pointer; overflow: hidden;
+        color: #f7f8fa; font-family: "Space Grotesk", "Inter", Arial, sans-serif;
       }
       .intro-on:not(.intro-done) body { overflow: hidden; }
-      .intro-panel {
-        position: absolute; left: 0; right: 0; height: 50.5%;
-        background: radial-gradient(ellipse 70% 120% at 50% 100%, #1a0507 0%, #07080a 62%);
-        animation: .95s cubic-bezier(.77, 0, .18, 1) 2.7s forwards;
+      .intro-half {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        background:
+          radial-gradient(ellipse 55% 45% at 50% 50%, rgba(227, 6, 19, .13), transparent 70%),
+          linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0 / 100% 56px,
+          #07080a;
+        will-change: transform;
+        animation: 1.5s cubic-bezier(.6, 0, .3, 1) 2.75s forwards;
       }
-      .intro-panel-top { top: 0; animation-name: intro-up; }
-      .intro-panel-bottom {
-        bottom: 0; animation-name: intro-down;
-        background: radial-gradient(ellipse 70% 120% at 50% 0%, #1a0507 0%, #07080a 62%);
+      .intro-half-top { clip-path: inset(0 0 50% 0); animation-name: intro-up; }
+      .intro-half-bottom { clip-path: inset(50% 0 0 0); animation-name: intro-down; }
+      .intro-edge {
+        position: absolute; left: 0; right: 0; height: 2px; background: #ff2a36;
+        box-shadow: 0 0 14px 2px rgba(255, 42, 54, .9), 0 0 60px 10px rgba(227, 6, 19, .45);
+        opacity: 0; animation: intro-edge 1.75s linear 2.62s forwards;
       }
-      .intro-panel-top::after, .intro-panel-bottom::after {
-        content: ""; position: absolute; left: 0; right: 0; height: 1px;
-        background: linear-gradient(90deg, transparent, #e30613 50%, transparent);
-        opacity: 0; animation: intro-seam .5s ease 2.45s forwards;
+      .intro-half-top .intro-edge { top: calc(50% - 2px); }
+      .intro-half-bottom .intro-edge { top: 50%; }
+      .intro-laser {
+        position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; z-index: 3;
+        background: linear-gradient(90deg, transparent, #ff2a36 18%, #fff 50%, #ff2a36 82%, transparent);
+        box-shadow: 0 0 18px 3px rgba(255, 42, 54, .8);
+        transform: scaleX(0); opacity: 0;
+        animation: intro-laser .42s cubic-bezier(.7, 0, .2, 1) 2.3s forwards, intro-fade-out .25s ease 2.8s forwards;
       }
-      .intro-panel-top::after { bottom: 0; }
-      .intro-panel-bottom::after { top: 0; }
-      .intro-stage {
-        position: relative; z-index: 2; display: grid; justify-items: center;
-        animation: intro-stage-out .55s cubic-bezier(.7, 0, .3, 1) 2.35s forwards;
-      }
+      .intro-stage { display: grid; justify-items: center; }
       .intro-mark { position: relative; width: min(176px, 42vw); aspect-ratio: 440 / 427; }
       .intro-ring { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; transform: rotate(-90deg); }
       .intro-ring circle {
@@ -110,19 +117,24 @@
         letter-spacing: 1.4em; padding-left: 1.4em; opacity: 0;
         animation: intro-sub .9s cubic-bezier(.16, 1, .3, 1) 1.55s forwards;
       }
-      .intro-progress { width: 132px; height: 1px; margin-top: 26px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+      .intro-progress {
+        width: 132px; height: 1px; margin-top: 26px; background: rgba(255, 255, 255, .12); overflow: hidden;
+        animation: intro-fade-out .3s ease 2.2s forwards;
+      }
       .intro-progress i {
         display: block; height: 100%; background: #e30613; transform: scaleX(0); transform-origin: left;
-        animation: intro-progress 2s cubic-bezier(.65, 0, .35, 1) .25s forwards;
+        animation: intro-progress 1.9s cubic-bezier(.65, 0, .35, 1) .25s forwards;
       }
       .intro-hint {
-        position: absolute; bottom: 28px; z-index: 2; color: rgba(255, 255, 255, .38);
-        font: 600 10px/1 "Inter", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase;
-        opacity: 0; animation: intro-fade .6s ease .9s forwards, intro-stage-out .3s ease 2.35s forwards;
+        position: absolute; left: 0; right: 0; bottom: 28px; z-index: 4; text-align: center;
+        color: rgba(255, 255, 255, .38); font: 600 10px/1 "Inter", Arial, sans-serif;
+        letter-spacing: .22em; text-transform: uppercase;
+        opacity: 0; animation: intro-fade-in .6s ease .9s forwards, intro-fade-out .3s ease 2.2s forwards;
       }
-      .intro.skip .intro-stage, .intro.skip .intro-hint { animation: intro-stage-out .3s ease forwards !important; }
-      .intro.skip .intro-panel { animation-delay: .12s; animation-duration: .7s; }
-      .intro.skip .intro-panel::after { animation-delay: 0s; }
+      .intro.skip .intro-half { animation-delay: .32s; animation-duration: 1s; }
+      .intro.skip .intro-laser { animation-delay: 0s, .3s; }
+      .intro.skip .intro-edge { animation-delay: .2s; animation-duration: 1s; }
+      .intro.skip .intro-hint, .intro.skip .intro-progress { animation: intro-fade-out .2s ease forwards; }
       @keyframes intro-draw { to { stroke-dashoffset: 0; } }
       @keyframes intro-emblem {
         to { clip-path: circle(75% at 50% 50%); transform: none; filter: blur(0) drop-shadow(0 0 28px rgba(227, 6, 19, .45)); }
@@ -131,34 +143,55 @@
       @keyframes intro-letter { to { transform: none; opacity: 1; } }
       @keyframes intro-sub { to { opacity: 1; letter-spacing: .62em; padding-left: .62em; } }
       @keyframes intro-progress { to { transform: scaleX(1); } }
-      @keyframes intro-fade { to { opacity: 1; } }
-      @keyframes intro-seam { to { opacity: 1; } }
-      @keyframes intro-stage-out { to { opacity: 0; transform: scale(.94); filter: blur(6px); visibility: hidden; } }
-      @keyframes intro-up { to { transform: translateY(-101%); } }
-      @keyframes intro-down { to { transform: translateY(101%); } }
+      @keyframes intro-fade-in { to { opacity: 1; } }
+      @keyframes intro-fade-out { to { opacity: 0; } }
+      @keyframes intro-laser { 0% { transform: scaleX(0); opacity: 1; } 100% { transform: scaleX(1); opacity: 1; } }
+      @keyframes intro-edge { 0% { opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes intro-up { to { transform: translateY(-52%); } }
+      @keyframes intro-down { to { transform: translateY(52%); } }
       @media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
     </style>
     <title>Quimera Tech | Sites, sistemas e soluções digitais</title>
   </head>
   <body>
     <div class="intro" id="intro" aria-hidden="true">
-      <div class="intro-panel intro-panel-top"></div>
-      <div class="intro-panel intro-panel-bottom"></div>
-      <div class="intro-stage">
-        <div class="intro-mark">
-          <svg class="intro-ring" viewBox="0 0 100 100">
-            <circle class="glow" cx="50" cy="50" r="48" pathLength="1" />
-            <circle cx="50" cy="50" r="48" pathLength="1" />
-          </svg>
-          <img class="intro-emblem" src="../app/assets/quimera-emblem.png" alt="" width="440" height="427" />
-          <div class="intro-shine"></div>
+      <div class="intro-half intro-half-top">
+        <div class="intro-stage">
+          <div class="intro-mark">
+            <svg class="intro-ring" viewBox="0 0 100 100">
+              <circle class="glow" cx="50" cy="50" r="48" pathLength="1" />
+              <circle cx="50" cy="50" r="48" pathLength="1" />
+            </svg>
+            <img class="intro-emblem" src="../app/assets/quimera-emblem.png" alt="" width="440" height="427" />
+            <div class="intro-shine"></div>
+          </div>
+          <div class="intro-word">
+            <span style="--i: 0">Q</span><span style="--i: 1">U</span><span style="--i: 2">I</span><span style="--i: 3">M</span><span style="--i: 4">E</span><span style="--i: 5">R</span><span style="--i: 6">A</span>
+          </div>
+          <div class="intro-sub">TECH</div>
+          <div class="intro-progress"><i></i></div>
         </div>
-        <div class="intro-word">
-          <span style="--i: 0">Q</span><span style="--i: 1">U</span><span style="--i: 2">I</span><span style="--i: 3">M</span><span style="--i: 4">E</span><span style="--i: 5">R</span><span style="--i: 6">A</span>
-        </div>
-        <div class="intro-sub">TECH</div>
-        <div class="intro-progress"><i></i></div>
+        <i class="intro-edge"></i>
       </div>
+      <div class="intro-half intro-half-bottom">
+        <div class="intro-stage">
+          <div class="intro-mark">
+            <svg class="intro-ring" viewBox="0 0 100 100">
+              <circle class="glow" cx="50" cy="50" r="48" pathLength="1" />
+              <circle cx="50" cy="50" r="48" pathLength="1" />
+            </svg>
+            <img class="intro-emblem" src="../app/assets/quimera-emblem.png" alt="" width="440" height="427" />
+            <div class="intro-shine"></div>
+          </div>
+          <div class="intro-word">
+            <span style="--i: 0">Q</span><span style="--i: 1">U</span><span style="--i: 2">I</span><span style="--i: 3">M</span><span style="--i: 4">E</span><span style="--i: 5">R</span><span style="--i: 6">A</span>
+          </div>
+          <div class="intro-sub">TECH</div>
+          <div class="intro-progress"><i></i></div>
+        </div>
+        <i class="intro-edge"></i>
+      </div>
+      <i class="intro-laser"></i>
       <span class="intro-hint">Clique para pular</span>
     </div>
     <div id="root"></div>

@@ -27,7 +27,7 @@ export function setupIntro() {
   };
 
   intro
-    .querySelector(".intro-panel-bottom")
+    .querySelector(".intro-half-bottom")
     ?.addEventListener("animationend", (event) => {
       if (event.target === event.currentTarget) finish();
     });
