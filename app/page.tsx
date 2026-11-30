@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 const whatsappUrl =
   "https://wa.me/5511949347449?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Quimera%20Tech%20e%20quero%20conversar%20sobre%20um%20projeto.";
@@ -48,40 +48,80 @@ const services = [
 
 const projects = [
   {
-    className: "lica",
-    category: "Construção civil",
-    title: "Lica Construções",
-    href: "https://gbrielh.github.io/lica-construcoes/",
+    id: "insuma",
+    type: "Sistema de gestão",
+    title: "Insuma",
+    href: "https://www.insumaapp.com.br/",
+    url: "insumaapp.com.br",
+    image: "./projetos/insuma.webp",
+    accent: "#f5a623",
+    status: "No ar",
     description:
-      "Presença digital profissional com foco em confiança, serviços e contato rápido pelo WhatsApp.",
-    chips: ["Site institucional", "Responsivo"],
+      "Custo, compras e estoque para confecções. A partir das fichas técnicas e das compras reais, o Insuma calcula o custo de cada produto por tamanho.",
+    highlights: [
+      "Importação de notas fiscais por XML ou direto da SEFAZ",
+      "Estoque de insumos e compras no mesmo fluxo",
+      "Dedal, assistente de IA que responde sobre os dados da empresa",
+      "Site e aplicativo Android com atualização automática",
+    ],
+    stack: ["Java + Spring Boot", "React", "PostgreSQL", "IA"],
   },
   {
-    className: "agro",
-    category: "Moda personalizada",
-    title: "Agro & Pesca Brasil",
-    href: "https://agroepescabrasil.com/",
-    description:
-      "Experiência de marca para apresentar produtos personalizados e aproximar o público da empresa.",
-    chips: ["Catálogo", "Identidade digital"],
-  },
-  {
-    className: "finflow",
-    category: "Plataforma financeira",
+    id: "finflow",
+    type: "Plataforma financeira",
     title: "FinFlow 2.0",
     href: "https://finflow-mauve-chi.vercel.app/",
+    url: "finflow-mauve-chi.vercel.app",
+    image: "./projetos/finflow.webp",
+    accent: "#34d399",
+    status: "No ar",
     description:
-      "Controle financeiro pessoal e compartilhado no site e no aplicativo, com fluxo de caixa, objetivos, cartões, relatórios e assistência por IA.",
-    chips: ["Site + aplicativo", "FinFlow 2.0", "Disponível online"],
+      "Controle financeiro pessoal e compartilhado, no site e no aplicativo, com os dados sincronizados entre os dois.",
+    highlights: [
+      "Fluxo de caixa com entradas, saídas e saldo em um só painel",
+      "Objetivos e metas acompanhados no seu ritmo",
+      "Cartões e relatórios para decidir com clareza",
+      "Assistência por IA",
+    ],
+    stack: ["Site + aplicativo", "Login com Google", "IA"],
   },
   {
-    className: "brands",
-    category: "Uniformes personalizados",
-    title: "Brands Sports",
-    href: "https://brands-sports.github.io/Site/",
+    id: "nexora",
+    type: "Produtividade pessoal",
+    title: "Nexora",
+    href: "https://nexora-app-br.vercel.app/",
+    url: "nexora-app-br.vercel.app",
+    image: "./projetos/nexora.webp",
+    accent: "#39c8f5",
+    status: "Em evolução",
     description:
-      "Site institucional e catálogo digital de uniformes e modelos personalizados, com atendimento direto pelo WhatsApp.",
-    chips: ["Site institucional", "Catálogo digital", "Responsivo"],
+      "Central de produtividade pessoal: tarefas, metas, hábitos e tempo focado reunidos para transformar a rotina em progresso mensurável.",
+    highlights: [
+      "Tarefas, metas e hábitos no mesmo fluxo",
+      "Registro do tempo focado, com contexto",
+      "Indicadores claros de evolução",
+      "Nexa, a mascote que acompanha a rotina",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase"],
+  },
+  {
+    id: "obsidian",
+    type: "Site + catálogo",
+    title: "Obsidian",
+    href: "https://gbrielh.github.io/Obsidian/",
+    url: "gbrielh.github.io/Obsidian",
+    image: "./projetos/obsidian.webp",
+    accent: "#e5e7eb",
+    status: "No ar",
+    description:
+      "Site de uniformes personalizados com catálogo de mais de mil modelos, tabela de preços e simulador de orçamento.",
+    highlights: [
+      "Catálogo com mais de 1.200 modelos e busca",
+      "Simulador de orçamento a partir da tabela de preços",
+      "Pedidos direto pelo WhatsApp",
+      "Abertura animada com a logo se montando",
+    ],
+    stack: ["HTML", "CSS", "JavaScript"],
   },
 ];
 
@@ -112,6 +152,24 @@ const faqs = [
       "Sim. Você pode contratar melhorias pontuais ou um acompanhamento contínuo para manter o projeto atualizado.",
   },
 ];
+
+function handleTilt(event: React.PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse") return;
+  const target = event.currentTarget;
+  const rect = target.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+  target.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+  target.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+  target.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
+  target.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
+}
+
+function resetTilt(event: React.PointerEvent<HTMLElement>) {
+  const target = event.currentTarget;
+  target.style.setProperty("--rx", "0deg");
+  target.style.setProperty("--ry", "0deg");
+}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -149,10 +207,49 @@ export default function Home() {
     return () => document.body.classList.remove("menu-is-open");
   }, [menuOpen]);
 
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const bar = document.querySelector<HTMLElement>(".scroll-progress");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      header?.classList.toggle("is-scrolled", window.scrollY > 24);
+      bar?.style.setProperty("--progress", String(max > 0 ? window.scrollY / max : 0));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    const onMove = (event: PointerEvent) => {
+      const card = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+        ".service-card, .process-grid article, .benefits-list article",
+      );
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <main>
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="topbar">
         <span className="status-dot" aria-hidden="true" />
         Agenda aberta para novos projetos
@@ -312,15 +409,27 @@ export default function Home() {
       </section>
 
       <div className="client-strip" aria-label="Tipos de negócio atendidos">
-        <span>NEGÓCIOS LOCAIS</span>
-        <i>×</i>
-        <span>PRESTADORES DE SERVIÇO</span>
-        <i>×</i>
-        <span>INDÚSTRIAS</span>
-        <i>×</i>
-        <span>LOJAS</span>
-        <i>×</i>
-        <span>NOVAS IDEIAS</span>
+        <div className="marquee">
+          {[0, 1].map((copy) => (
+            <div className="marquee-track" key={copy} aria-hidden={copy === 1}>
+              {[
+                "NEGÓCIOS LOCAIS",
+                "SISTEMAS DE GESTÃO",
+                "PRESTADORES DE SERVIÇO",
+                "APLICATIVOS",
+                "INDÚSTRIAS",
+                "CATÁLOGOS ONLINE",
+                "LOJAS",
+                "NOVAS IDEIAS",
+              ].map((label) => (
+                <React.Fragment key={label}>
+                  <span>{label}</span>
+                  <i>×</i>
+                </React.Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
 
       <section className="section section-shell" id="servicos">
@@ -419,108 +528,92 @@ export default function Home() {
         <div className="section-heading projects-heading" data-reveal>
           <div>
             <span className="section-kicker">PROJETOS</span>
-            <h2>Marcas que ganharam presença digital.</h2>
+            <h2>Sistemas e sites que já estão rodando.</h2>
           </div>
           <p>
-            Projetos desenvolvidos com identidade própria, clareza na
-            comunicação e foco na experiência de cada público.
+            Do sistema de gestão ao catálogo online: produtos reais, em uso,
+            feitos do zero com identidade própria.
           </p>
         </div>
 
-        <div className="projects-grid">
-          {projects.map((project) => {
-            const content = (
-              <>
-              <div className={`project-preview ${project.className}`}>
-                {project.className === "lica" ||
-                project.className === "agro" ||
-                project.className === "brands" ? (
-                  <img
-                    className="project-cover"
-                    src={
-                      project.className === "lica"
-                        ? "./lica-construcoes.png"
-                        : project.className === "agro"
-                          ? "./agro-pesca-brasil.png"
-                          : "./brands-sports.png"
-                    }
-                    alt={`Página inicial do site ${project.title}`}
-                  />
-                ) : project.className === "finflow" ? (
-                  <div className="finflow-showcase">
-                    <img
-                      className="project-cover finflow-cover"
-                      src="./finflow-web.png"
-                      alt=""
-                      width={1920}
-                      height={900}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="finflow-status">
-                      <span />
-                      Disponível online
-                    </div>
-                    <span className="finflow-preview-cta">
-                      Abrir FinFlow <span aria-hidden="true">↗</span>
-                    </span>
-                  </div>
-                ) : (
-                  <>
-                    <div className="preview-nav">
-                      <span />
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                    <div className="preview-copy">
-                      <small>{project.category}</small>
-                      <strong>
-                        {project.className === "lica"
-                          ? "CONSTRUIR COM QUALIDADE."
-                          : "SUA IDEIA. BEM CONSTRUÍDA."}
-                      </strong>
-                      <span />
-                    </div>
-                    <div className="preview-art">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                  </>
-                )}
-              </div>
-              <div className="project-info">
-                <span className="project-category">{project.category}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="project-chips">
-                  {project.chips.map((chip) => (
-                    <span key={chip}>{chip}</span>
-                  ))}
-                </div>
-              </div>
-              </>
-            );
-
-            return project.href ? (
+        <div className="showcase">
+          {projects.map((project, index) => (
+            <article
+              className="showcase-item"
+              key={project.id}
+              style={{ "--accent": project.accent } as React.CSSProperties}
+              data-reveal
+            >
               <a
-                className="project-card project-card-link"
+                className="showcase-media"
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Abrir ${project.title} em uma nova aba`}
-                key={project.title}
-                data-reveal
+                onPointerMove={handleTilt}
+                onPointerLeave={resetTilt}
               >
-                {content}
+                <div className="showcase-frame">
+                  <div className="showcase-bar" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                    <em>{project.url}</em>
+                  </div>
+                  <img
+                    src={project.image}
+                    alt={`Tela do ${project.title}`}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <span className="showcase-open">
+                  Abrir projeto <span aria-hidden="true">↗</span>
+                </span>
               </a>
-            ) : (
-              <article className="project-card" key={project.title} data-reveal>
-                {content}
-              </article>
-            );
-          })}
+
+              <div className="showcase-info">
+                <div className="showcase-meta">
+                  <span className="showcase-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="showcase-type">{project.type}</span>
+                  <span
+                    className={
+                      project.status === "No ar"
+                        ? "showcase-status"
+                        : "showcase-status is-building"
+                    }
+                  >
+                    <i aria-hidden="true" />
+                    {project.status}
+                  </span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul>
+                  {project.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="project-chips">
+                  {project.stack.map((chip) => (
+                    <span key={chip}>{chip}</span>
+                  ))}
+                </div>
+                <a
+                  className="text-link"
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver {project.title} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

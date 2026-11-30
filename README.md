@@ -33,6 +33,20 @@ npm run build:pages
 
 O site pronto será criado na pasta `dist-pages`.
 
+## Projetos do portfólio
+
+Os projetos ficam na lista `projects` em `app/page.tsx` (Insuma, FinFlow 2.0,
+Nexora e Obsidian). As capas ficam em `public/projetos/` (WebP, 1440×900).
+Para trocar uma capa, substitua o arquivo mantendo o mesmo nome.
+
+## Abertura animada
+
+Na primeira visita de cada sessão, o emblema da Quimera se desenha, o nome
+aparece letra por letra e a tela se abre ao meio revelando o site. Clique, Esc
+ou Enter pulam a abertura, e ela não aparece para quem usa movimento reduzido.
+A marcação e os estilos ficam em `pages-src/index.html`, o controle em
+`pages-src/intro.ts` e as animações do restante do site em `app/motion.css`.
+
 ## Contato configurado
 
 - WhatsApp: 11 94934-7449
