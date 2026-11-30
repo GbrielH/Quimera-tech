@@ -8,6 +8,12 @@ import finflowCover from "./assets/projetos/finflow.webp";
 import insumaCover from "./assets/projetos/insuma.webp";
 import nexoraCover from "./assets/projetos/nexora.webp";
 import obsidianCover from "./assets/projetos/obsidian.webp";
+import finflowIcon from "./assets/apps/finflow-icon.webp";
+import finflowMascot from "./assets/apps/finflow-mascote.webp";
+import insumaIcon from "./assets/apps/insuma-icon.webp";
+import insumaMascot from "./assets/apps/insuma-mascote.webp";
+import nexoraIcon from "./assets/apps/nexora-icon.webp";
+import nexoraMascot from "./assets/apps/nexora-mascote.webp";
 
 const whatsappUrl =
   "https://wa.me/5511949347449?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Quimera%20Tech%20e%20quero%20conversar%20sobre%20um%20projeto.";
@@ -27,9 +33,9 @@ const services = [
   },
   {
     number: "03",
-    title: "Lojas virtuais",
-    text: "Experiências de compra organizadas, confiáveis e fáceis de usar em qualquer dispositivo.",
-    tags: ["Catálogo", "Vendas", "Integrações"],
+    title: "Lojas e catálogos online",
+    text: "Catálogos com busca, simulador de orçamento e pedido direto no WhatsApp, fáceis de usar em qualquer tela.",
+    tags: ["Catálogo", "Orçamento", "WhatsApp"],
   },
   {
     number: "04",
@@ -39,9 +45,9 @@ const services = [
   },
   {
     number: "05",
-    title: "Aplicações web",
-    text: "Produtos digitais completos, do planejamento ao lançamento, com estrutura pronta para crescer.",
-    tags: ["Web apps", "MVP", "Escalabilidade"],
+    title: "Aplicativos",
+    text: "Apps Android ligados ao seu sistema web: a mesma conta e os mesmos dados no celular, com atualização automática.",
+    tags: ["Android", "Web + app", "Atualização automática"],
   },
   {
     number: "06",
@@ -54,7 +60,7 @@ const services = [
 const projects = [
   {
     id: "insuma",
-    type: "Sistema de gestão",
+    type: "Sistema de gestão + app",
     title: "Insuma",
     href: "https://www.insumaapp.com.br/",
     url: "insumaapp.com.br",
@@ -67,13 +73,21 @@ const projects = [
       "Importação de notas fiscais por XML ou direto da SEFAZ",
       "Estoque de insumos e compras no mesmo fluxo",
       "Dedal, assistente de IA que responde sobre os dados da empresa",
-      "Site e aplicativo Android com atualização automática",
+      "Ajudante para Windows que busca as notas na SEFAZ",
     ],
     stack: ["Java + Spring Boot", "React", "PostgreSQL", "IA"],
+    platforms: ["Web", "Android", "Windows"],
+    app: {
+      icon: insumaIcon,
+      mascot: insumaMascot,
+      background: "linear-gradient(170deg, #143351 0%, #0c2339 70%)",
+      color: "#ffab16",
+      caption: "Painel, estoque, produção e custos no celular",
+    },
   },
   {
     id: "finflow",
-    type: "Plataforma financeira",
+    type: "Finanças · site + app",
     title: "FinFlow 2.0",
     href: "https://finflow-mauve-chi.vercel.app/",
     url: "finflow-mauve-chi.vercel.app",
@@ -89,10 +103,18 @@ const projects = [
       "Assistência por IA",
     ],
     stack: ["Site + aplicativo", "Login com Google", "IA"],
+    platforms: ["Web", "Android"],
+    app: {
+      icon: finflowIcon,
+      mascot: finflowMascot,
+      background: "linear-gradient(170deg, #286771 0%, #0a2b32 70%)",
+      color: "#6fcb84",
+      caption: "Contas, objetivos e cartões com proteção por biometria",
+    },
   },
   {
     id: "nexora",
-    type: "Produtividade pessoal",
+    type: "Produtividade · site + app",
     title: "Nexora",
     href: "https://nexora-app-br.vercel.app/",
     url: "nexora-app-br.vercel.app",
@@ -108,6 +130,14 @@ const projects = [
       "Nexa, a mascote que acompanha a rotina",
     ],
     stack: ["Next.js", "TypeScript", "Supabase"],
+    platforms: ["Web", "Android"],
+    app: {
+      icon: nexoraIcon,
+      mascot: nexoraMascot,
+      background: "radial-gradient(circle at 50% 30%, #1b2a3e 0%, #0b1018 70%)",
+      color: "#39c8f5",
+      caption: "Tarefas, hábitos e tempo focado na palma da mão",
+    },
   },
   {
     id: "obsidian",
@@ -127,6 +157,8 @@ const projects = [
       "Abertura animada com a logo se montando",
     ],
     stack: ["HTML", "CSS", "JavaScript"],
+    platforms: ["Web"],
+    app: null,
   },
 ];
 
@@ -157,6 +189,31 @@ const faqs = [
       "Sim. Você pode contratar melhorias pontuais ou um acompanhamento contínuo para manter o projeto atualizado.",
   },
 ];
+
+function PlatformIcon({ name }: { name: string }) {
+  if (name === "Android") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 10.5v6a1.5 1.5 0 0 0 1.5 1.5H9v2.5a1 1 0 0 0 2 0V18h2v2.5a1 1 0 0 0 2 0V18h.5a1.5 1.5 0 0 0 1.5-1.5v-6Zm-2.5 0a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm15 0a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1ZM15.6 4.6l1-1.6a.4.4 0 0 0-.7-.4l-1 1.6A6.4 6.4 0 0 0 12 3.6c-1 0-2 .2-2.9.6l-1-1.6a.4.4 0 1 0-.7.4l1 1.6A5 5 0 0 0 7 9.5h10a5 5 0 0 0-1.4-4.9ZM10 7.6a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4Zm4 0a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4Z" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (name === "Windows") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 5.5 10.5 4.4v7.1H3Zm8.5-1.2L21 3v8.5h-9.5ZM3 12.5h7.5v7.1L3 18.5Zm8.5 0H21V21l-9.5-1.3Z" fill="currentColor" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.7">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" />
+      </g>
+    </svg>
+  );
+}
 
 function handleTilt(event: React.PointerEvent<HTMLElement>) {
   if (event.pointerType !== "mouse") return;
@@ -314,7 +371,7 @@ export default function Home() {
             <span className="text-accent">próximo nível.</span>
           </h1>
           <p className="hero-lead">
-            Criamos sites, sistemas e experiências digitais modernas para
+            Criamos sites, sistemas e aplicativos sob medida para
             transformar boas ideias em negócios mais fortes.
           </p>
           <div className="hero-actions">
@@ -533,18 +590,37 @@ export default function Home() {
         <div className="section-heading projects-heading" data-reveal>
           <div>
             <span className="section-kicker">PROJETOS</span>
-            <h2>Sistemas e sites que já estão rodando.</h2>
+            <h2>Sistemas, apps e sites que já estão rodando.</h2>
           </div>
           <p>
-            Do sistema de gestão ao catálogo online: produtos reais, em uso,
+            Do sistema de gestão ao app no celular: produtos reais, em uso,
             feitos do zero com identidade própria.
           </p>
         </div>
 
+        <dl className="portfolio-stats" data-reveal>
+          <div>
+            <dt>4</dt>
+            <dd>projetos publicados</dd>
+          </div>
+          <div>
+            <dt>3</dt>
+            <dd>aplicativos Android</dd>
+          </div>
+          <div>
+            <dt>Web + app</dt>
+            <dd>mesma conta e mesmos dados nos dois</dd>
+          </div>
+          <div>
+            <dt>1.200+</dt>
+            <dd>modelos no catálogo do Obsidian</dd>
+          </div>
+        </dl>
+
         <div className="showcase">
           {projects.map((project, index) => (
             <article
-              className="showcase-item"
+              className={project.app ? "showcase-item has-app" : "showcase-item"}
               key={project.id}
               style={{ "--accent": project.accent } as React.CSSProperties}
               data-reveal
@@ -567,13 +643,40 @@ export default function Home() {
                   </div>
                   <img
                     src={project.image}
-                    alt={`Tela do ${project.title}`}
+                    alt={`Tela do ${project.title} no navegador`}
                     width={1440}
                     height={900}
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
+
+                {project.app && (
+                  <div
+                    className="showcase-phone"
+                    style={{ background: project.app.background }}
+                    aria-hidden="true"
+                  >
+                    <span className="phone-notch" />
+                    <img
+                      className="phone-icon"
+                      src={project.app.icon}
+                      alt=""
+                      width={192}
+                      height={192}
+                      loading="lazy"
+                    />
+                    <strong>{project.title.replace(" 2.0", "")}</strong>
+                    <small style={{ color: project.app.color }}>App Android</small>
+                    <img
+                      className="phone-mascot"
+                      src={project.app.mascot}
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+
                 <span className="showcase-open">
                   Abrir projeto <span aria-hidden="true">↗</span>
                 </span>
@@ -598,6 +701,25 @@ export default function Home() {
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+
+                <div className="platforms" aria-label="Plataformas">
+                  {project.platforms.map((platform) => (
+                    <span key={platform} className="platform">
+                      <PlatformIcon name={platform} />
+                      {platform === "Windows" ? "Ajudante Windows" : platform}
+                    </span>
+                  ))}
+                </div>
+
+                {project.app && (
+                  <p className="app-note">
+                    <img src={project.app.icon} alt="" width={28} height={28} />
+                    <span>
+                      <b>Tem app.</b> {project.app.caption}.
+                    </span>
+                  </p>
+                )}
+
                 <ul>
                   {project.highlights.map((item) => (
                     <li key={item}>{item}</li>
@@ -619,6 +741,20 @@ export default function Home() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="next-project" data-reveal>
+          <div>
+            <span className="section-kicker">SEU PROJETO</span>
+            <h3>Tem uma ideia de sistema, app ou site?</h3>
+            <p>
+              Conte o que você precisa. Você recebe um caminho claro, com prazo
+              e investimento, antes de qualquer linha de código.
+            </p>
+          </div>
+          <a className="button button-primary" href={whatsappUrl} target="_blank" rel="noreferrer">
+            Conversar no WhatsApp <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
 
