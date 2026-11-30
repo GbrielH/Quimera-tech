@@ -2,6 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import Home from "../app/page";
 import "../app/globals.css";
+import "../app/motion.css";
+import { setupIntro } from "./intro";
+
+setupIntro();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
