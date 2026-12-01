@@ -62,3 +62,13 @@ Essas informações podem ser alteradas em `app/page.tsx`.
 O próprio site possui uma seção chamada **Assinatura Quimera**. Após publicar,
 clique em **Copiar código do selo**. O endereço correto do site e da logo será
 incluído automaticamente no código para você colar no rodapé de outros sites.
+
+## Assistente de IA
+
+O chat do site fica em `app/assistente.tsx` e conversa com um servidor próprio
+em `assistente/` (Cloudflare Worker com a Claude API). O botão só aparece depois
+que o endereço do Worker é colado em `app/assistente-config.ts`. Passo a passo
+de publicação, regras e custos em `assistente/README.md`.
+
+O mascote fica em `app/assets/mascote/` (seis poses com fundo transparente e o
+rosto usado como avatar do chat).
