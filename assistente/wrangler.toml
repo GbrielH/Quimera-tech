@@ -6,9 +6,9 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # Endereços que podem usar o assistente (separados por vírgula).
 ALLOWED_ORIGINS = "https://gbrielh.github.io,http://localhost:5173,http://localhost:4173"
-# Modelo do Gemini (plano gratuito). "gemini-flash-latest" responde melhor;
-# "gemini-flash-lite-latest" tem uma cota gratuita maior por dia.
-MODEL = "gemini-flash-latest"
+# Modelos do Gemini (plano gratuito), em ordem de preferência. Se o primeiro
+# estiver sobrecarregado ou sem cota, o assistente usa o próximo.
+MODEL = "gemini-3.8-flash,gemini-3.5-flash,gemini-2.5-flash,gemini-3.5-flash-lite"
 
 # Até 12 mensagens por minuto por visitante (IP).
 [[ratelimits]]

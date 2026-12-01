@@ -20,7 +20,24 @@ navegador.
   (`wrangler.toml`), no máximo 12 mensagens por minuto por visitante, até 600
   caracteres por mensagem, e o site limita cada conversa a 8 perguntas.
 
-## Publicar (uma vez)
+## Publicar pelo GitHub (sem terminal)
+
+1. Em **Settings > Secrets and variables > Actions > New repository secret**,
+   crie três segredos:
+   - `GEMINI_API_KEY`: a chave do Gemini (https://aistudio.google.com/apikey)
+   - `CLOUDFLARE_API_TOKEN`: no Cloudflare, **My Profile > API Tokens > Create
+     Token**, modelo **Edit Cloudflare Workers**
+   - `CLOUDFLARE_ACCOUNT_ID`: no painel do Cloudflare, em **Workers & Pages**,
+     no canto direito (Account ID)
+2. Em **Actions > Publicar assistente de IA > Run workflow**, rode a publicação.
+   Depois ela roda sozinha sempre que algo em `assistente/` mudar.
+3. O resumo da execução mostra o endereço do assistente. Cole-o em
+   `app/assistente-config.ts`.
+
+Para trocar a chave do Gemini, basta atualizar o segredo `GEMINI_API_KEY` e
+rodar a publicação de novo.
+
+## Publicar pelo terminal (alternativa)
 
 1. Crie a chave do Gemini em https://aistudio.google.com/apikey (gratuita).
 2. No terminal, dentro desta pasta:
@@ -39,10 +56,10 @@ assistente aparece a partir daí.
 
 ## Plano gratuito do Gemini
 
-- Não tem custo, mas tem cota por minuto e por dia. Quando ela acaba, o chat
-  responde indicando o WhatsApp até a cota voltar. Se faltar, troque `MODEL`
-  em `wrangler.toml` por `gemini-flash-lite-latest` (cota maior) e rode
-  `npm run deploy`.
+- Não tem custo, mas tem cota por minuto e por dia, e os modelos gratuitos às
+  vezes ficam sobrecarregados. Por isso `MODEL` em `wrangler.toml` é uma lista:
+  se um modelo estiver ocupado ou sem cota, o assistente tenta o próximo. Se
+  todos falharem, o chat indica o WhatsApp.
 - No plano gratuito, o Google pode usar as conversas para melhorar os produtos
   dele. Por isso o chat avisa os visitantes para não enviarem dados pessoais.
   Para evitar esse uso, ative o faturamento no projeto do Google (plano pago).

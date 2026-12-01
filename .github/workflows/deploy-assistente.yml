@@ -1,0 +1,60 @@
+name: Publicar assistente de IA
+
+# Publica o servidor do chat (pasta assistente/) no Cloudflare Workers.
+# Precisa de três segredos em Settings > Secrets and variables > Actions:
+#   GEMINI_API_KEY         chave do Gemini (aistudio.google.com/apikey)
+#   CLOUDFLARE_API_TOKEN   token do Cloudflare com o modelo "Edit Cloudflare Workers"
+#   CLOUDFLARE_ACCOUNT_ID  ID da conta Cloudflare (aparece no painel, à direita)
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["assistente/**", ".github/workflows/deploy-assistente.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assistente
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: assistente/package-lock.json
+
+      - name: Instalar dependências
+        working-directory: assistente
+        run: npm ci
+
+      - name: Testar proteções
+        working-directory: assistente
+        run: npm test
+
+      - name: Publicar no Cloudflare
+        id: publicar
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: assistente
+          secrets: |
+            GEMINI_API_KEY
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Endereço do assistente
+        run: |
+          echo "Endereço publicado: ${{ steps.publicar.outputs.deployment-url }}"
+          echo "Cole esse endereço com /chat no final em app/assistente-config.ts" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ steps.publicar.outputs.deployment-url }}/chat" >> "$GITHUB_STEP_SUMMARY"
