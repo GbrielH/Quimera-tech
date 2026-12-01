@@ -4,6 +4,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Assistente from "./assistente";
+import mascoteComemorando from "./assets/mascote/comemorando.webp";
+import mascotePensando from "./assets/mascote/pensando.webp";
 import { ASSISTENTE_URL } from "./assistente-config";
 import emblem from "./assets/quimera-emblem.png";
 import finflowCover from "./assets/projetos/finflow.webp";
@@ -960,6 +962,7 @@ export default function Home() {
           <a className="button button-primary" href={whatsappUrl} target="_blank" rel="noreferrer">
             Conversar no WhatsApp <span aria-hidden="true">↗</span>
           </a>
+          <img className="mascote-proximo" src={mascoteComemorando} alt="" loading="lazy" />
         </div>
       </section>
 
@@ -1020,6 +1023,7 @@ export default function Home() {
           <a className="text-link" href={whatsappUrl} target="_blank" rel="noreferrer">
             Tirar uma dúvida <span>↗</span>
           </a>
+          <img className="mascote-faq" src={mascotePensando} alt="" loading="lazy" />
         </div>
         <div className="faq-list">
           {faqs.map((faq, index) => (

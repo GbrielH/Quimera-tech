@@ -69,3 +69,6 @@ O chat do site fica em `app/assistente.tsx` e conversa com um servidor próprio
 em `assistente/` (Cloudflare Worker com a Claude API). O botão só aparece depois
 que o endereço do Worker é colado em `app/assistente-config.ts`. Passo a passo
 de publicação, regras e custos em `assistente/README.md`.
+
+O mascote fica em `app/assets/mascote/` (seis poses com fundo transparente e o
+rosto usado como avatar do chat).

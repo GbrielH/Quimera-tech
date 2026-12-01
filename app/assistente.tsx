@@ -3,9 +3,13 @@
 /* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useRef, useState } from "react";
-import emblem from "./assets/quimera-emblem.png";
+import acenando from "./assets/mascote/acenando.webp";
+import apontando from "./assets/mascote/apontando.webp";
+import dormindo from "./assets/mascote/dormindo.webp";
+import pensando from "./assets/mascote/pensando.webp";
+import rosto from "./assets/mascote/rosto.webp";
 
-type Mensagem = { role: "user" | "assistant"; content: string; local?: boolean };
+type Mensagem = { role: "user" | "assistant"; content: string; local?: boolean; erro?: boolean };
 
 const WHATSAPP = "https://wa.me/5511949347449?text=Ol%C3%A1%2C%20vim%20pelo%20assistente%20do%20site%20da%20Quimera%20Tech.";
 const LIMITE_PERGUNTAS = 8;
@@ -128,6 +132,7 @@ export default function Assistente({ url }: { url: string }) {
         {
           role: "assistant",
           local: true,
+          erro: true,
           content: "Não consegui responder agora. Fale com a gente pelo WhatsApp (11) 94934-7449, que respondemos rapidinho.",
         },
       ]);
@@ -141,6 +146,7 @@ export default function Assistente({ url }: { url: string }) {
     <>
       {convite && !aberto && (
         <button className="assistente-convite" type="button" onClick={() => setAberto(true)}>
+          <img className="assistente-convite-mascote" src={apontando} alt="" />
           <span>Dúvidas sobre sites, sistemas ou apps?</span>
           <b>Pergunte ao assistente</b>
           <i
@@ -163,7 +169,7 @@ export default function Assistente({ url }: { url: string }) {
         aria-expanded={aberto}
         onClick={() => setAberto((v) => !v)}
       >
-        <img src={emblem} alt="" />
+        <img src={rosto} alt="" />
         <span aria-hidden="true">IA</span>
       </button>
 
@@ -175,7 +181,7 @@ export default function Assistente({ url }: { url: string }) {
       >
         <header className="assistente-topo">
           <span className="assistente-avatar">
-            <img src={emblem} alt="" />
+            <img src={rosto} alt="" />
           </span>
           <div>
             <strong>Assistente Quimera</strong>
@@ -189,16 +195,29 @@ export default function Assistente({ url }: { url: string }) {
         </header>
 
         <div className="assistente-lista" ref={listaRef} aria-live="polite">
-          {mensagens.map((m, i) => (
-            <div key={i} className={`assistente-msg ${m.role === "user" ? "de-voce" : "da-ia"}`}>
-              {formatar(m.content)}
-            </div>
-          ))}
+          {mensagens.length === 1 && (
+            <img className="assistente-boasvindas" src={acenando} alt="" />
+          )}
+          {mensagens.map((m, i) =>
+            m.erro ? (
+              <div key={i} className="assistente-erro">
+                <img src={dormindo} alt="" />
+                <div className="assistente-msg da-ia">{formatar(m.content)}</div>
+              </div>
+            ) : (
+              <div key={i} className={`assistente-msg ${m.role === "user" ? "de-voce" : "da-ia"}`}>
+                {formatar(m.content)}
+              </div>
+            ),
+          )}
           {carregando && (
-            <div className="assistente-msg da-ia digitando" aria-label="Digitando">
-              <i />
-              <i />
-              <i />
+            <div className="assistente-pensando" aria-label="Digitando">
+              <img src={pensando} alt="" />
+              <div className="assistente-msg da-ia digitando">
+                <i />
+                <i />
+                <i />
+              </div>
             </div>
           )}
           {mensagens.length === 1 && (
