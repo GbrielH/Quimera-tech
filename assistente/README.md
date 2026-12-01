@@ -1,8 +1,9 @@
 # Assistente de IA da Quimera Tech
 
 Servidor do chat do site (Cloudflare Worker). O site manda a conversa para
-`POST /chat`, o Worker chama a Claude API e devolve a resposta. A chave da API
-fica guardada no Cloudflare e nunca vai para o navegador.
+`POST /chat`, o Worker chama o Google Gemini (plano gratuito) e devolve a
+resposta. A chave do Gemini fica guardada no Cloudflare e nunca vai para o
+navegador.
 
 ## O que o assistente sabe e o que ele não faz
 
@@ -21,15 +22,13 @@ fica guardada no Cloudflare e nunca vai para o navegador.
 
 ## Publicar (uma vez)
 
-Pré-requisitos: conta no Cloudflare e uma chave da Claude API
-(console.anthropic.com > API Keys).
-
-No terminal, dentro desta pasta:
+1. Crie a chave do Gemini em https://aistudio.google.com/apikey (gratuita).
+2. No terminal, dentro desta pasta:
 
 ```bash
 npm install
 npx wrangler login
-npx wrangler secret put ANTHROPIC_API_KEY
+npx wrangler secret put GEMINI_API_KEY
 npm run deploy
 ```
 
@@ -38,11 +37,15 @@ O último comando mostra um endereço como
 `/chat` no final em `app/assistente-config.ts` e publique o site. O botão do
 assistente aparece a partir daí.
 
-## Custos
+## Plano gratuito do Gemini
 
-O modelo está em `wrangler.toml` (`MODEL`). Com `claude-opus-5-5` as respostas
-são as melhores; para gastar bem menos, troque por `claude-haiku-5-5` e rode
-`npm run deploy`. Defina um limite de gasto mensal no console da Anthropic.
+- Não tem custo, mas tem cota por minuto e por dia. Quando ela acaba, o chat
+  responde indicando o WhatsApp até a cota voltar. Se faltar, troque `MODEL`
+  em `wrangler.toml` por `gemini-flash-lite-latest` (cota maior) e rode
+  `npm run deploy`.
+- No plano gratuito, o Google pode usar as conversas para melhorar os produtos
+  dele. Por isso o chat avisa os visitantes para não enviarem dados pessoais.
+  Para evitar esse uso, ative o faturamento no projeto do Google (plano pago).
 
 ## Testes
 

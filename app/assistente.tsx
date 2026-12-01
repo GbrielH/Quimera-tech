@@ -266,7 +266,7 @@ export default function Assistente({ url }: { url: string }) {
           </button>
         </form>
         <p className="assistente-aviso">
-          Respostas geradas por IA. Não envie dados pessoais como CPF, senhas ou cartão.
+          Respostas geradas por IA (Google Gemini). Não envie dados pessoais como CPF, senhas ou cartão.
         </p>
       </section>
     </>
