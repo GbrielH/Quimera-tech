@@ -6,8 +6,9 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # Endereços que podem usar o assistente (separados por vírgula).
 ALLOWED_ORIGINS = "https://gbrielh.github.io,http://localhost:5173,http://localhost:4173"
-# Modelo da Claude API. Para gastar menos, troque por "claude-haiku-5-5".
-MODEL = "claude-opus-5-5"
+# Modelo do Gemini (plano gratuito). "gemini-flash-latest" responde melhor;
+# "gemini-flash-lite-latest" tem uma cota gratuita maior por dia.
+MODEL = "gemini-flash-latest"
 
 # Até 12 mensagens por minuto por visitante (IP).
 [[ratelimits]]
@@ -18,5 +19,5 @@ namespace_id = "1001"
   limit = 12
   period = 60
 
-# A chave da API NÃO fica aqui. Ela é guardada como segredo com:
-#   npx wrangler secret put ANTHROPIC_API_KEY
+# A chave do Gemini NÃO fica aqui. Ela é guardada como segredo com:
+#   npx wrangler secret put GEMINI_API_KEY
