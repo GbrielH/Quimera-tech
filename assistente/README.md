@@ -39,10 +39,10 @@ assistente aparece a partir daí.
 
 ## Plano gratuito do Gemini
 
-- Não tem custo, mas tem cota por minuto e por dia. Quando ela acaba, o chat
-  responde indicando o WhatsApp até a cota voltar. Se faltar, troque `MODEL`
-  em `wrangler.toml` por `gemini-flash-lite-latest` (cota maior) e rode
-  `npm run deploy`.
+- Não tem custo, mas tem cota por minuto e por dia, e os modelos gratuitos às
+  vezes ficam sobrecarregados. Por isso `MODEL` em `wrangler.toml` é uma lista:
+  se um modelo estiver ocupado ou sem cota, o assistente tenta o próximo. Se
+  todos falharem, o chat indica o WhatsApp.
 - No plano gratuito, o Google pode usar as conversas para melhorar os produtos
   dele. Por isso o chat avisa os visitantes para não enviarem dados pessoais.
   Para evitar esse uso, ative o faturamento no projeto do Google (plano pago).
