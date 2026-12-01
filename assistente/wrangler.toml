@@ -1,0 +1,22 @@
+name = "quimera-assistente"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Endereços que podem usar o assistente (separados por vírgula).
+ALLOWED_ORIGINS = "https://gbrielh.github.io,http://localhost:5173,http://localhost:4173"
+# Modelo da Claude API. Para gastar menos, troque por "claude-haiku-5-5".
+MODEL = "claude-opus-5-5"
+
+# Até 12 mensagens por minuto por visitante (IP).
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 12
+  period = 60
+
+# A chave da API NÃO fica aqui. Ela é guardada como segredo com:
+#   npx wrangler secret put ANTHROPIC_API_KEY

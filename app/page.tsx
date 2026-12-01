@@ -3,6 +3,8 @@
 /* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useMemo, useState } from "react";
+import Assistente from "./assistente";
+import { ASSISTENTE_URL } from "./assistente-config";
 import emblem from "./assets/quimera-emblem.png";
 import finflowCover from "./assets/projetos/finflow.webp";
 import insumaCover from "./assets/projetos/insuma.webp";
@@ -1117,6 +1119,7 @@ export default function Home() {
         </span>
         <i>WhatsApp</i>
       </a>
+      {ASSISTENTE_URL && <Assistente url={ASSISTENTE_URL} />}
     </main>
   );
 }
