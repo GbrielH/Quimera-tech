@@ -3,4 +3,4 @@
 // Depois de publicar o Worker (`npm run deploy` dentro de assistente/), cole aqui
 // o endereço que o Wrangler mostrar, por exemplo:
 //   "https://quimera-assistente.SEU-USUARIO.workers.dev/chat"
-export const ASSISTENTE_URL = "";
+export const ASSISTENTE_URL = "https://quimera-assistente.henrique0limah.workers.dev/chat";
