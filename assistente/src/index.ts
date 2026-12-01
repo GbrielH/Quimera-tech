@@ -74,34 +74,36 @@ export default {
       ...(env.GEMINI_BASE_URL ? { httpOptions: { baseUrl: env.GEMINI_BASE_URL } } : {}),
     });
 
-    try {
-      const resposta = await ai.models.generateContent({
-        model: env.MODEL || "gemini-flash-latest",
-        // O Gemini chama a resposta da IA de "model".
-        contents: mensagens.map((m) => ({
-          role: m.role === "assistant" ? "model" : "user",
-          parts: [{ text: m.content }],
-        })),
-        config: {
-          systemInstruction: SYSTEM_PROMPT,
-          maxOutputTokens: 2048,
-        },
-      });
+    // Tenta os modelos na ordem; se um estiver ocupado, sem cota ou indisponível,
+    // passa para o próximo. Outros erros (chave inválida, pedido ruim) param aqui.
+    const modelos = (env.MODEL || "gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
+    const contents = mensagens.map((m) => ({
+      // O Gemini chama a resposta da IA de "model".
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }));
 
-      if (resposta.promptFeedback?.blockReason) {
-        return json({ reply: "Prefiro não responder isso. Posso ajudar com algo sobre os serviços da Quimera Tech?" }, 200, cors);
-      }
+    for (const [i, model] of modelos.entries()) {
+      try {
+        const resposta = await ai.models.generateContent({
+          model,
+          contents,
+          config: { systemInstruction: SYSTEM_PROMPT, maxOutputTokens: 2048 },
+        });
 
-      const texto = (resposta.text ?? "").trim();
-      return json({ reply: texto ? filtrarResposta(texto) : RESPOSTA_RESERVA }, 200, cors);
-    } catch (erro) {
-      if (erro instanceof ApiError) {
-        // 429 = cota gratuita do dia/minuto esgotada.
-        console.error(`Gemini ${erro.status}: ${erro.message}`);
-        return json({ reply: RESPOSTA_RESERVA }, erro.status === 429 ? 503 : 502, cors);
+        if (resposta.promptFeedback?.blockReason) {
+          return json({ reply: "Prefiro não responder isso. Posso ajudar com algo sobre os serviços da Quimera Tech?" }, 200, cors);
+        }
+
+        const texto = (resposta.text ?? "").trim();
+        return json({ reply: texto ? filtrarResposta(texto) : RESPOSTA_RESERVA }, 200, cors);
+      } catch (erro) {
+        const status = erro instanceof ApiError ? erro.status : 0;
+        console.error(`Gemini (${model}) ${status || "falha"}: ${erro instanceof Error ? erro.message : erro}`);
+        const tentarOutro = [404, 429, 500, 503].includes(status) && i < modelos.length - 1;
+        if (!tentarOutro) break;
       }
-      console.error("Falha ao chamar o Gemini", erro);
-      return json({ reply: RESPOSTA_RESERVA }, 502, cors);
     }
+    return json({ reply: RESPOSTA_RESERVA }, 502, cors);
   },
 };

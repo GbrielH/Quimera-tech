@@ -31,21 +31,43 @@ const BOAS_VINDAS: Mensagem = {
 
 /** Mostra o texto com segurança: sem HTML, só negrito e links para os canais oficiais. */
 function formatar(texto: string): React.ReactNode[] {
-  const partes = /(\*\*[^*]+\*\*|https:\/\/wa\.me\/\d+|\(11\) 94934-7449|quimera\.techy@gmail\.com)/g;
+  const partes =
+    /(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|https:\/\/wa\.me\/\d+|\(11\) 94934-7449|quimera\.techy@gmail\.com)/g;
+  const link = (chave: number, destino: string, rotulo: React.ReactNode) => {
+    if (destino.startsWith("https://wa.me/5511949347449")) {
+      return (
+        <a key={chave} href={WHATSAPP} target="_blank" rel="noreferrer">
+          {rotulo}
+        </a>
+      );
+    }
+    if (destino === "mailto:quimera.techy@gmail.com" || destino === "quimera.techy@gmail.com") {
+      return (
+        <a key={chave} href="mailto:quimera.techy@gmail.com">
+          {rotulo}
+        </a>
+      );
+    }
+    // Qualquer outro link vira texto simples.
+    return <React.Fragment key={chave}>{rotulo}</React.Fragment>;
+  };
+
   return texto.split("\n").map((linha, i) => (
     <React.Fragment key={i}>
       {i > 0 && <br />}
       {linha.split(partes).map((trecho, j) => {
         if (!trecho) return null;
-        if (trecho.startsWith("**") && trecho.endsWith("**")) return <strong key={j}>{trecho.slice(2, -2)}</strong>;
-        if (trecho.startsWith("https://wa.me/") || trecho === "(11) 94934-7449") {
-          return (
-            <a key={j} href={WHATSAPP} target="_blank" rel="noreferrer">
-              {trecho.startsWith("https") ? "WhatsApp" : trecho}
-            </a>
-          );
+        const markdown = trecho.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+        if (markdown) return link(j, markdown[2], markdown[1].replace(/\*\*/g, ""));
+        if (trecho.startsWith("**") && trecho.endsWith("**")) {
+          const negrito = <strong>{trecho.slice(2, -2)}</strong>;
+          if (trecho.includes("94934-7449")) return link(j, "https://wa.me/5511949347449", negrito);
+          if (trecho.includes("quimera.techy@gmail.com")) return link(j, "quimera.techy@gmail.com", negrito);
+          return <React.Fragment key={j}>{negrito}</React.Fragment>;
         }
-        if (trecho === "quimera.techy@gmail.com") return <a key={j} href={`mailto:${trecho}`}>{trecho}</a>;
+        if (trecho.startsWith("https://wa.me/")) return link(j, trecho, "WhatsApp");
+        if (trecho === "(11) 94934-7449") return link(j, "https://wa.me/5511949347449", trecho);
+        if (trecho === "quimera.techy@gmail.com") return link(j, trecho, trecho);
         return <React.Fragment key={j}>{trecho}</React.Fragment>;
       })}
     </React.Fragment>
