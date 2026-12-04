@@ -76,7 +76,7 @@ export default {
 
     // Tenta os modelos na ordem; se um estiver ocupado, sem cota ou indisponível,
     // passa para o próximo. Outros erros (chave inválida, pedido ruim) param aqui.
-    const modelos = (env.MODEL || "gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
+    const modelos = (env.MODEL || "gemini-3.5-flash").split(",").map((m) => m.trim()).filter(Boolean);
     const contents = mensagens.map((m) => ({
       // O Gemini chama a resposta da IA de "model".
       role: m.role === "assistant" ? "model" : "user",
@@ -88,7 +88,12 @@ export default {
         const resposta = await ai.models.generateContent({
           model,
           contents,
-          config: { systemInstruction: SYSTEM_PROMPT, maxOutputTokens: 2048 },
+          config: {
+            systemInstruction: SYSTEM_PROMPT,
+            maxOutputTokens: 2048,
+            // Se o modelo não responder em 12s, passa para o próximo da lista.
+            httpOptions: { timeout: 12_000 },
+          },
         });
 
         if (resposta.promptFeedback?.blockReason) {
@@ -100,7 +105,7 @@ export default {
       } catch (erro) {
         const status = erro instanceof ApiError ? erro.status : 0;
         console.error(`Gemini (${model}) ${status || "falha"}: ${erro instanceof Error ? erro.message : erro}`);
-        const tentarOutro = [404, 429, 500, 503].includes(status) && i < modelos.length - 1;
+        const tentarOutro = [0, 404, 429, 500, 503].includes(status) && i < modelos.length - 1;
         if (!tentarOutro) break;
       }
     }
