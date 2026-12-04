@@ -807,20 +807,20 @@ export default function Home() {
 
         <dl className="portfolio-stats" data-reveal>
           <div>
-            <dt>Web · Android · iOS</dt>
-            <dd>o mesmo produto no navegador e no celular</dd>
+            <dt>Mesma conta</dt>
+            <dd>use o site e o celular com os mesmos dados</dd>
           </div>
           <div>
-            <dt>Sempre atual</dt>
-            <dd>os apps se atualizam sozinhos ao abrir</dd>
+            <dt>Atualização sozinha</dt>
+            <dd>o app se atualiza ao abrir, sem baixar de novo</dd>
           </div>
           <div>
-            <dt>IA integrada</dt>
-            <dd>assistentes que respondem sobre os seus dados</dd>
+            <dt>Você testa antes</dt>
+            <dd>versões navegáveis para aprovar cada etapa</dd>
           </div>
           <div>
-            <dt>1.200+</dt>
-            <dd>modelos em um único catálogo online</dd>
+            <dt>Suporte depois</dt>
+            <dd>melhorias e hospedagem depois do lançamento</dd>
           </div>
         </dl>
 
