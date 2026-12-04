@@ -71,6 +71,8 @@ const services = [
 const projects = [
   {
     id: "insuma",
+    group: "Sistemas",
+    featured: true,
     type: "Sistema de gestão + app",
     title: "Insuma",
     href: "https://www.insumaapp.com.br/",
@@ -99,6 +101,8 @@ const projects = [
   },
   {
     id: "finflow",
+    group: "Apps",
+    featured: true,
     type: "Finanças · site + app",
     title: "FinFlow 2.0",
     href: "https://finflow-mauve-chi.vercel.app/",
@@ -127,6 +131,8 @@ const projects = [
   },
   {
     id: "nexora",
+    group: "Apps",
+    featured: true,
     type: "Produtividade · site + app",
     title: "Nexora",
     href: "https://nexora-app-br.vercel.app/",
@@ -155,6 +161,8 @@ const projects = [
   },
   {
     id: "obsidian",
+    group: "Sites",
+    featured: true,
     type: "Site + catálogo",
     title: "Obsidian",
     href: "https://gbrielh.github.io/Obsidian/",
@@ -176,6 +184,8 @@ const projects = [
   },
   {
     id: "agro",
+    group: "Sites",
+    featured: false,
     type: "Site + coleções",
     title: "Agro & Pesca Brasil",
     href: "https://agroepescabrasil.com/",
@@ -196,6 +206,55 @@ const projects = [
     app: null,
   },
 ];
+
+// Os destaques aparecem grandes; os demais vão para a grade "Outros projetos".
+const destaques = projects.filter((p) => p.featured);
+
+function ProjetosMais() {
+  const [grupo, setGrupo] = useState("Todos");
+  const outros = projects.filter((p) => !p.featured);
+  if (outros.length === 0) return null;
+  const grupos = ["Todos", ...Array.from(new Set(outros.map((p) => p.group)))];
+  const lista = grupo === "Todos" ? outros : outros.filter((p) => p.group === grupo);
+
+  return (
+    <div className="more-projects" data-reveal>
+      <div className="more-head">
+        <h3>Outros projetos</h3>
+        <div className="more-filters" role="group" aria-label="Filtrar projetos">
+          {grupos.map((g) => (
+            <button
+              key={g}
+              type="button"
+              aria-pressed={grupo === g}
+              className={grupo === g ? "is-active" : ""}
+              onClick={() => setGrupo(g)}
+            >
+              {g}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="more-grid">
+        {lista.map((p) => (
+          <a
+            key={p.id}
+            className="more-card"
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ "--accent": p.accent } as React.CSSProperties}
+          >
+            <span className="more-type">{p.type}</span>
+            <strong>{p.title}</strong>
+            <span className="more-platforms">{p.platforms.join(" · ")}</span>
+            <span className="more-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const faqs = [
   {
@@ -232,13 +291,13 @@ function HeroShowcase() {
   useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(
-      () => setActive((current) => (current + 1) % projects.length),
+      () => setActive((current) => (current + 1) % destaques.length),
       4200,
     );
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const project = projects[active];
+  const project = destaques[active];
 
   return (
     <div
@@ -261,7 +320,7 @@ function HeroShowcase() {
           <em>{project.url}</em>
         </div>
         <div className="hero-screens">
-          {projects.map((item, index) => (
+          {destaques.map((item, index) => (
             <img
               key={item.id}
               src={item.image}
@@ -276,7 +335,7 @@ function HeroShowcase() {
       </a>
 
       <div className={project.app ? "hero-phone" : "hero-phone is-hidden"} aria-hidden="true">
-        {projects.map((item, index) =>
+        {destaques.map((item, index) =>
           item.app ? (
             <div
               key={item.id}
@@ -302,7 +361,7 @@ function HeroShowcase() {
       </div>
 
       <div className="hero-tabs" role="tablist" aria-label="Projetos em destaque">
-        {projects.map((item, index) => (
+        {destaques.map((item, index) => (
           <button
             key={item.id}
             type="button"
@@ -825,7 +884,7 @@ export default function Home() {
         </dl>
 
         <div className="showcase">
-          {projects.map((project, index) => (
+          {destaques.map((project, index) => (
             <article
               className={project.app ? "showcase-item has-app" : "showcase-item"}
               key={project.id}
@@ -949,6 +1008,8 @@ export default function Home() {
             </article>
           ))}
         </div>
+
+        <ProjetosMais />
 
         <div className="next-project" data-reveal>
           <div>
