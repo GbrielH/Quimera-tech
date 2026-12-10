@@ -13,6 +13,7 @@ import insumaCover from "./assets/projetos/insuma.webp";
 import nexoraCover from "./assets/projetos/nexora.webp";
 import obsidianCover from "./assets/projetos/obsidian.webp";
 import agroCover from "./assets/projetos/agro.webp";
+import droppedCover from "./assets/projetos/dropped.webp";
 import finflowIcon from "./assets/apps/finflow-icon.webp";
 import finflowMascot from "./assets/apps/finflow-mascote.webp";
 import insumaIcon from "./assets/apps/insuma-icon.webp";
@@ -160,9 +161,32 @@ const projects = [
     },
   },
   {
-    id: "obsidian",
+    id: "dropped",
     group: "Sites",
     featured: true,
+    type: "Camisetas personalizadas · site",
+    title: "Dropped",
+    href: "https://gbrielh.github.io/DROPPED/",
+    url: "gbrielh.github.io/DROPPED",
+    image: droppedCover,
+    accent: "#facc15",
+    status: "No ar",
+    description:
+      "Site de camisetas personalizadas: o drop do dia, um catálogo com mais de 1.200 artes e a sacola de pedidos enviada direto pelo WhatsApp.",
+    highlights: [
+      "Catálogo com busca e categorias, como Feras e E-sports",
+      "Personalização com nome e número na camisa",
+      "Sacola de pedidos enviada pelo WhatsApp",
+      "Abertura animada com a logo da marca",
+    ],
+    stack: ["Site estático", "Catálogo", "WhatsApp"],
+    platforms: ["Web"],
+    app: null,
+  },
+  {
+    id: "obsidian",
+    group: "Sites",
+    featured: false,
     type: "Site + catálogo",
     title: "Obsidian",
     href: "https://gbrielh.github.io/Obsidian/",
